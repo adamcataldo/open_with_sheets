@@ -34,12 +34,22 @@ open_with_sheets data.csv
 
 ### Google Credentials (One-Time)
 
-1. Go to [Google Cloud Console - Credentials](https://console.cloud.google.com/apis/credentials)
-2. Create a project (or select an existing one)
-3. Enable the **Google Sheets API** and **Google Drive API**
-4. Configure the **OAuth consent screen** (External is fine for personal use)
-5. Create credentials: **OAuth 2.0 Client ID** → **Desktop application**
-6. Download the JSON file and save it as:
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) and create a new project (or select an existing one)
+2. Enable the required APIs — search for and enable both:
+   - [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com)
+   - [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com)
+3. Configure the **OAuth consent screen** (this must be done before creating credentials):
+   - Go to [APIs & Services → OAuth consent screen](https://console.cloud.google.com/auth/audience)
+   - Click **Get Started**
+   - Enter an **App name** (e.g. "open_with_sheets"), your **email** for support contact, and your **email** for developer contact
+   - For **Audience**, select **External**
+   - Accept the defaults for the remaining steps and save
+4. Create OAuth credentials:
+   - Go to [APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials)
+   - Click **Create Credentials** → **OAuth client ID**
+   - Select **Desktop application** as the application type
+   - Click **Create**
+5. Download the credentials JSON (click the download icon next to your new client ID) and save it as:
    ```
    ~/.config/open_with_sheets/credentials.json
    ```

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run the open_with_sheets script using uv
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec uv run --project "$SCRIPT_DIR" python "$SCRIPT_DIR/main.py" "$@"

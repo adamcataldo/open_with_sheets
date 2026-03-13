@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Setup script for open_with_sheets
+# Adds the open_with_sheets executable to your PATH
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+LINK_DIR="$HOME/.local/bin"
+LINK_PATH="$LINK_DIR/open_with_sheets"
+
+echo "=== open_with_sheets setup ==="
+echo
+
+# 1. Symlink the executable into ~/.local/bin
+mkdir -p "$LINK_DIR"
+
+if [ -L "$LINK_PATH" ] || [ -e "$LINK_PATH" ]; then
+    echo "Removing existing $LINK_PATH"
+    rm "$LINK_PATH"
+fi
+
+ln -s "$SCRIPT_DIR/open_with_sheets" "$LINK_PATH"
+echo "Linked: $LINK_PATH -> $SCRIPT_DIR/open_with_sheets"
+
+# 2. Ensure ~/.local/bin is on PATH
+if echo "$PATH" | tr ':' '\n' | grep -qx "$LINK_DIR"; then
+    echo "$LINK_DIR is already on your PATH."
+else
+    SHELL_NAME="$(basename "$SHELL")"
+    case "$SHELL_NAME" in
+        zsh)  RC_FILE="$HOME/.zshrc" ;;
+        bash) RC_FILE="$HOME/.bashrc" ;;
+        *)    RC_FILE="$HOME/.profile" ;;
+    esac
+
+    EXPORT_LINE="export PATH=\"\$HOME/.local/bin:\$PATH\""
+
+    if grep -qF '.local/bin' "$RC_FILE" 2>/dev/null; then
+        echo "$LINK_DIR appears to already be referenced in $RC_FILE."
+    else
+        echo "" >> "$RC_FILE"
+        echo "# Added by open_with_sheets setup" >> "$RC_FILE"
+        echo "$EXPORT_LINE" >> "$RC_FILE"
+        echo "Added $LINK_DIR to PATH in $RC_FILE"
+        echo "Run 'source $RC_FILE' or open a new terminal for it to take effect."
+    fi
+fi
+
+echo
+# 3. Check for Google credentials
+CONFIG_DIR="$HOME/.config/open_with_sheets"
+CREDS_FILE="$CONFIG_DIR/credentials.json"
+
+if [ -f "$CREDS_FILE" ]; then
+    echo "Google credentials found at $CREDS_FILE"
+else
+    echo "Google OAuth credentials not yet configured."
+    echo
+    echo "To complete setup:"
+    echo "  1. Go to https://console.cloud.google.com/apis/credentials"
+    echo "  2. Create a project (or select an existing one)"
+    echo "  3. Enable the 'Google Sheets API' and 'Google Drive API'"
+    echo "  4. Go to OAuth consent screen and configure it (External is fine for personal use)"
+    echo "  5. Create credentials -> OAuth 2.0 Client ID -> Desktop application"
+    echo "  6. Download the JSON file and save it as:"
+    echo "     $CREDS_FILE"
+    echo
+    mkdir -p "$CONFIG_DIR"
+    echo "  Directory created: $CONFIG_DIR"
+fi
+
+echo
+echo "Setup complete! Run 'open_with_sheets <file.csv>' to use."

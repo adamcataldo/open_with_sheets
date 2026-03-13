@@ -31,15 +31,7 @@ def get_credentials() -> Credentials:
         if not CREDENTIALS_PATH.exists():
             print(f"Error: Google OAuth credentials not found at {CREDENTIALS_PATH}")
             print()
-            print("To set up credentials:")
-            print("  1. Go to https://console.cloud.google.com/apis/credentials")
-            print("  2. Create a project (or select an existing one)")
-            print("  3. Enable the Google Sheets API and Google Drive API")
-            print("  4. Create OAuth 2.0 Client ID credentials (Desktop application)")
-            print("  5. Download the JSON file and save it as:")
-            print(f"     {CREDENTIALS_PATH}")
-            print()
-            print("Or run the 'setup' script for guided instructions.")
+            print("Run the 'setup' script for step-by-step instructions, or see the README.")
             sys.exit(1)
 
         flow = InstalledAppFlow.from_client_secrets_file(str(CREDENTIALS_PATH), SCOPES)

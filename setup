@@ -57,12 +57,29 @@ else
     echo "Google OAuth credentials not yet configured."
     echo
     echo "To complete setup:"
-    echo "  1. Go to https://console.cloud.google.com/apis/credentials"
-    echo "  2. Create a project (or select an existing one)"
-    echo "  3. Enable the 'Google Sheets API' and 'Google Drive API'"
-    echo "  4. Go to OAuth consent screen and configure it (External is fine for personal use)"
-    echo "  5. Create credentials -> OAuth 2.0 Client ID -> Desktop application"
-    echo "  6. Download the JSON file and save it as:"
+    echo
+    echo "  1. Go to https://console.cloud.google.com/ and create a project (or select one)"
+    echo
+    echo "  2. Enable the required APIs:"
+    echo "     - Google Sheets API: https://console.cloud.google.com/apis/library/sheets.googleapis.com"
+    echo "     - Google Drive API:  https://console.cloud.google.com/apis/library/drive.googleapis.com"
+    echo
+    echo "  3. Configure the OAuth consent screen (required before creating credentials):"
+    echo "     - Go to: https://console.cloud.google.com/auth/audience"
+    echo "     - Click 'Get Started'"
+    echo "     - Enter an app name (e.g. 'open_with_sheets'), your email for support"
+    echo "       contact, and your email for developer contact"
+    echo "     - For Audience, select 'External'"
+    echo "     - Accept defaults for remaining steps and save"
+    echo
+    echo "  4. Create OAuth credentials:"
+    echo "     - Go to: https://console.cloud.google.com/apis/credentials"
+    echo "     - Click 'Create Credentials' -> 'OAuth client ID'"
+    echo "     - Select 'Desktop application' as the application type"
+    echo "     - Click 'Create'"
+    echo
+    echo "  5. Download the credentials JSON (click the download icon next to your"
+    echo "     new client ID) and save it as:"
     echo "     $CREDS_FILE"
     echo
     mkdir -p "$CONFIG_DIR"
